@@ -1,0 +1,14 @@
+[Unit]
+Description=DIY Alexa voice assistant
+After=network-online.target pipewire.service pipewire-pulse.service wireplumber.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=__APP_DIR__
+ExecStart=__APP_DIR__/.venv/bin/python -m assistant
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

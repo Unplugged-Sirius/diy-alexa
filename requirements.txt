@@ -1,0 +1,18 @@
+# Install openwakeword separately with --no-deps (see the setup scripts) - its Linux metadata
+# pulls tflite-runtime, which has no wheels for modern Python.
+numpy
+requests
+sounddevice
+anthropic>=2.20          # AnthropicFoundry client (Claude on Microsoft Foundry)
+azure-identity           # Entra ID sign-in for Foundry (az login / service principal)
+ytmusicapi
+yt-dlp[default,deno]>=2026.12.12   # floor: the Pi's mpv package drags in Debian's (too old for YouTube)
+edge-tts>=7.3.1
+miniaudio
+webrtcvad-wheels
+livekit                  # WebRTC echo cancellation (AEC3) - wheels for Windows x64 + Linux aarch64 (Pi)
+soundcard                # captures what the speaker plays (loopback/monitor) as the echo reference
+# openWakeWord runtime deps (ONNX backend). scipy / scikit-learn are only needed to *train* models.
+onnxruntime
+tqdm
+tomli; python_version < "3.11"

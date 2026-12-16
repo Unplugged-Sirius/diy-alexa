@@ -1,0 +1,105 @@
+# DIY smart speaker configuration. Secrets go in .env (see .env.example), not here.
+
+[assistant]
+name = "STG"                   # what it calls itself (wake word model is set in [wakeword])
+city = "Bengaluru"
+region = "Karnataka"
+country = "IN"                 # 2-letter code: localises web search and radio
+latitude = 12.9716             # used for weather when no city is mentioned
+longitude = 77.5946
+follow_up = true               # conversation mode: after each reply keep listening (no wake word) until you go quiet
+follow_up_window_s = 7         # how long it waits for your next sentence before ending the conversation
+max_follow_ups = 25
+conversation_timeout_s = 180   # forget the conversation after this much silence
+filler_after_s = 3.0           # say "One sec" if nothing has been said after this long (e.g. web searches)
+snooze_minutes = 9
+
+[audio]
+input_device = "auto"          # "auto" = an external/USB mic if one is plugged in, else the system default.
+                               # Or a number / part of the name (see: python -m assistant --list-devices)
+output_device = ""             # "" = system default
+start_volume = 6               # 0-10, like Alexa
+quiet_hours = "22:30-07:00"    # speech is capped at quiet_volume at night ("" = off). Asking for a volume
+quiet_volume = 3               # at night overrides the cap until morning.
+# (volume, sensitivity, voice, quiet hours etc. changed from the dashboard are saved in data/settings.json)
+
+[aec]
+mode = "auto"                  # echo cancellation: removes the speaker's own sound (music, its voice) from the mic
+                               # so the wake word works over music and you can interrupt it. "off" to disable.
+
+[wakeword]
+model = "models/stg.onnx"      # custom STG model (training/wakeword). Or "alexa", or both: "alexa,models/stg.onnx"
+threshold = 0.55               # STG: raise to 0.7 if it wakes by itself, 0.5 if it misses you (see REPORT.md)
+music_threshold = 0.5          # while music plays - not lower for STG, or songs start waking it
+cooldown_s = 1.5
+
+[barge_in]
+enabled = true                 # say the wake word while it's talking to interrupt it
+extra_threshold = 0.05         # slightly stricter while it talks (echo cancellation removes its own voice)
+voice_interrupt = true         # just start talking while it speaks and it stops and listens (no wake word)
+duck_on_voice = true           # music dips the moment you start talking over it, so the wake word gets through
+
+[listen]
+no_speech_timeout_s = 6.0      # give up if you say nothing after the wake word
+end_silence_s = 0.8            # this much silence = you've finished a short command
+end_silence_long_s = 1.6       # once you've talked for a few seconds, pauses up to this long are allowed
+max_utterance_s = 45.0         # hard limit for one request
+min_speech_rms = 80            # quiet USB mic? lower this (see the levels in --test-mic or the dashboard)
+vad_aggressiveness = 2         # 0-3, higher = stricter about what counts as speech
+
+[stt]
+provider = "auto"              # "auto" = Sarvam Saaras (best for Kannada/Kanglish) if SARVAM_API_KEY is set, else Groq Whisper
+model = "whisper-large-v3"     # Groq model. (large-v3-turbo mis-hears Kannada as Tamil - don't use it)
+language = ""                  # "" = auto-detect Kannada / English / mixed
+# A bilingual hint makes Whisper keep Kanglish as Kanglish (Kannada words in Kannada script) instead of
+# "translating" it badly to English. Add names you use often.
+prompt = "STG, Kesariya ಹಾಡು play ಮಾಡು, volume ಜಾಸ್ತಿ ಮಾಡು, ಇವತ್ತು weather ಹೇಗಿದೆ, timer ಇಡು, alarm, reminder, shopping list, Arijit Singh, Bengaluru."
+keyterms = ["STG", "Kesariya", "Arijit Singh", "Bengaluru", "YouTube Music"]   # Sarvam: names to recognise
+
+[llm]
+provider = "foundry"           # "foundry" (Claude on Microsoft Foundry / Azure) or "anthropic" (first-party API)
+foundry_resource = ""          # "" = ANTHROPIC_FOUNDRY_RESOURCE from .env
+model = "claude-sonnet-5-5"    # a deployment name on your Foundry resource. Sonnet: same quality here, half the cost of Opus, faster
+fallback_model = "claude-opus-5-5"     # used if the main model is down/overloaded or declines; "" = off
+effort = "low"                 # low = fastest replies. "medium" for deeper answers (slower).
+max_tokens = 4096
+web_search_tool = "web_search_20250305"   # Foundry (hosted on Azure) supports this version; "" = no web search
+web_search_max_uses = 3
+history_messages = 16          # how much of the conversation to remember
+cache_ttl = "1h"               # prompt cache lifetime for the system prompt + tools ("5m" or "1h")
+timeout_s = 45
+max_retries = 1
+
+[tts]
+# The voice: a Sarvam speaker (most natural Kannada - needs SARVAM_API_KEY) or an Azure voice (...Neural).
+# Hear them all: python -X utf8 -m assistant --voices     Change live: dashboard -> Settings -> Voice
+voice = "chetan_kn_conversation"
+azure_voice = "en-IN-ArjunIndicNeural"   # backup if Sarvam is down (speaks English + Kannada)
+kannada_voice = "kn-IN-GaganNeural"      # free Edge fallback for Kannada sentences
+rate = "+5%"
+
+[music]
+mpv_path = "mpv"               # found automatically in the usual places; set a full path if not
+ytdl_path = ""                 # "" = yt-dlp from this Python environment
+radio_tracks = 25              # how many similar songs to queue after the one you asked for
+duck_ratio = 0.25              # music volume while Alexa listens/talks
+
+[web]
+enabled = true                 # dashboard: live status, conversation, timers, lists, memory
+host = "127.0.0.1"             # "0.0.0.0" to open it from your phone (on the Pi) - then set a pin
+port = 8765                    # tries the next few ports if this one is taken
+pin = ""
+https = false                  # true = HTTPS (self-signed cert made for you): needed for "talk from this phone"
+                               # on the Wi-Fi - browsers only allow the mic on https or localhost
+
+[home_assistant]
+url = ""                       # e.g. "http://homeassistant.local:8123" + HOME_ASSISTANT_TOKEN in .env
+
+[routines]
+# Say the phrase (after the wake word) and Claude does the rest. Add your own.
+"good morning" = "Greet me warmly, tell me the time, today's weather in one sentence, any alarms or reminders I have today, and one top headline from India."
+"good night" = "Wish me good night, tell me tomorrow's weather in one sentence and my alarms for tomorrow."
+"i'm leaving" = "Tell me if I need an umbrella today, and the time."
+
+[button]
+gpio = 0                       # Raspberry Pi: BCM pin of a push button (to GND) = tap to talk / stop. 0 = none

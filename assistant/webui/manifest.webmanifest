@@ -1,0 +1,9 @@
+{
+  "name": "Speaker",
+  "short_name": "Speaker",
+  "start_url": "./#/home",
+  "display": "standalone",
+  "background_color": "#150a1b",
+  "theme_color": "#150a1b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Speaker Show mode",
+  "short_name": "Show",
+  "start_url": "/show",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#150a1b",
+  "theme_color": "#150a1b",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

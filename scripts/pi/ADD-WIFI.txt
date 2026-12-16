@@ -1,0 +1,16 @@
+ADD A WI-FI NETWORK FOR STG (for example at a new house)
+
+1. Switch the Pi off and put this card in a laptop.
+2. On this drive, make a text file called  wifi.txt  with these two lines:
+
+       name: Your Wi-Fi name
+       password: your Wi-Fi password
+
+   (Several networks? Repeat the two lines. Spelling and capitals must match exactly.)
+3. Put the card back in the Pi and switch it on.
+   STG joins the network and says its new dashboard address out loud.
+
+Notes
+- A Raspberry Pi 3B can only see 2.4 GHz Wi-Fi. If the router has a "5G" and a normal network, use the normal one.
+- Networks you added before are kept, so it still works at home too.
+- After reading it, the Pi removes the password from wifi.txt. What happened is written to wifi-log.txt.

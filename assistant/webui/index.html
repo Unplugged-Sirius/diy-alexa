@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#150a1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7eef3" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>__NAME__</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-route="home" data-state="idle">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1H10V15h4v5.5h3.5a1 1 0 0 0 1-1V9"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-alarm" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M5 3 2.5 5.5M19 3l2.5 2.5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5v4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 4.6v14.8a1 1 0 0 0 1.53.85l11.8-7.4a1 1 0 0 0 0-1.7L9.03 3.75A1 1 0 0 0 7.5 4.6z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="6" y="4" width="4.2" height="16" rx="1.3"/><rect fill="currentColor" stroke="none" x="13.8" y="4" width="4.2" height="16" rx="1.3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5.2v13.6a.9.9 0 0 0 1.4.75L15.8 13v6a1.1 1.1 0 0 0 2.2 0V5a1.1 1.1 0 0 0-2.2 0v6L6.4 4.45A.9.9 0 0 0 5 5.2z"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19 5.2v13.6a.9.9 0 0 1-1.4.75L8.2 13v6A1.1 1.1 0 0 1 6 19V5a1.1 1.1 0 0 1 2.2 0v6l9.4-6.55A.9.9 0 0 1 19 5.2z"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+<symbol id="i-vol-lo" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3L11 19z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/></symbol>
+<symbol id="i-vol-hi" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3L11 19z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M17 7 7 17M7 7l10 10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.3 1.2 2.2v.1h5v-.1c0-.9.5-1.6 1.2-2.2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10v4l13 5V5z"/><path d="M8 15.5V18a2 2 0 0 0 4 0v-.8M20.5 9.5v5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="14" r="3.5"/><path d="M12 7h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16v4"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 3h11M6.5 21h11M7.5 3c0 4.5 4.5 6 4.5 9s-4.5 4.5-4.5 9M16.5 3c0 4.5-4.5 6-4.5 9s4.5 4.5 4.5 9"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 12.2a1 1 0 0 0 1 .8h7.4a1 1 0 0 0 1-.8L17.5 7M9.5 7V4.5h5V7"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12.5" rx="2"/><path d="m7 8 10-4.5"/><circle cx="15.5" cy="14.2" r="2.6"/><path d="M7 12.5h3.5M7 16h3.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 10.5a4.3 4.3 0 0 1 0 8.5z"/></symbol>
+<symbol id="i-partly" viewBox="0 0 24 24"><path d="M9 2.5v1.5M3.6 4.6l1 1M2 10h1.5M14.4 4.6l-1 1"/><path d="M5.6 12.6A4 4 0 0 1 12.4 7"/><path d="M9 21a3.8 3.8 0 0 1-.4-7.6 5 5 0 0 1 9.6-.4 3.9 3.9 0 0 1-.2 8z"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.3 4.3 0 0 1 0 8.5z"/><path d="m8 18.5-1 2M12.5 18.5l-1 2M17 18.5l-1 2"/></symbol>
+<symbol id="i-storm" viewBox="0 0 24 24"><path d="M7 15.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 7a4.3 4.3 0 0 1 0 8.5"/><path d="m13 12-3 4.5h4l-3 4.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+</svg>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="aurora"><i></i><i></i><i></i><i></i></div>
+  <div class="art-bg" id="art-a"></div><div class="art-bg" id="art-b"></div>
+  <div class="scrim"></div>
+</div>
+<div class="edge-glow" aria-hidden="true"><i></i></div>
+
+<aside class="side glass">
+  <a class="brand" href="#/home">
+    <span class="dot-orb" aria-hidden="true"></span>
+    <span><b class="brand-name">__NAME__</b><small class="brand-state" data-statetext>Ready</small></span>
+  </a>
+  <nav class="side-nav" aria-label="Main">
+    <a href="#/home" data-nav="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+    <a href="#/music" data-nav="music"><svg class="ic"><use href="#i-music"/></svg>Music</a>
+    <a href="#/alarms" data-nav="alarms"><svg class="ic"><use href="#i-alarm"/></svg>Alarms &amp; timers</a>
+    <a href="#/lists" data-nav="lists"><svg class="ic"><use href="#i-list"/></svg>Lists</a>
+    <hr>
+    <a href="#/activity" data-nav="activity"><svg class="ic"><use href="#i-history"/></svg>Activity</a>
+    <a href="#/routines" data-nav="routines"><svg class="ic"><use href="#i-bolt"/></svg>Routines</a>
+    <a href="#/memory" data-nav="memory"><svg class="ic"><use href="#i-bulb"/></svg>Memory</a>
+    <a href="#/announce" data-nav="announce"><svg class="ic"><use href="#i-megaphone"/></svg>Announce</a>
+    <a href="#/settings" data-nav="settings"><svg class="ic"><use href="#i-sliders"/></svg>Settings</a>
+    <a href="#/device" data-nav="device"><svg class="ic"><use href="#i-speaker"/></svg>Device</a>
+    <a href="/show"><svg class="ic"><use href="#i-monitor"/></svg>Show mode</a>
+  </nav>
+  <div class="mini side-mini" data-np-box hidden>
+    <a class="mini-link" href="#/music">
+      <span class="art xs" data-np="art"><svg class="ic"><use href="#i-music"/></svg></span>
+      <span class="mini-text"><b data-np="title"></b><small data-np="sub"></small></span>
+    </a>
+    <button class="icon-btn" data-ctl="toggle" aria-label="Play or pause"><svg class="ic"><use href="#i-play" data-np="toggle"/></svg></button>
+    <span class="mini-bar"><i data-np="bar"></i></span>
+  </div>
+</aside>
+
+<div class="ringing glass popover" id="ringing" hidden role="alert">
+  <svg class="ic"><use href="#i-alarm"/></svg>
+  <b id="ringing-text">Alarm ringing</b>
+  <button class="btn" id="ring-snooze">Snooze</button>
+  <button class="btn solid" id="ring-stop">Stop</button>
+</div>
+<div class="offline glass popover" id="offline" hidden>Reconnecting to the speaker&hellip;</div>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="screen" data-screen="home">
+    <header class="head">
+      <div><h1 class="title" id="greet">Hello</h1><p class="sub" id="today"></p></div>
+      <span class="wx glass" id="wx" hidden><svg class="ic"><use href="#i-sun" id="wx-icon"/></svg><b id="wx-temp"></b><span id="wx-text"></span></span>
+    </header>
+    <div class="home-grid">
+      <div class="card hero">
+        <button class="orb" id="orb" type="button" aria-label="Talk to the speaker">
+          <span class="orb-glow"></span><span class="orb-ring"></span>
+          <span class="orb-core"><svg class="ic"><use href="#i-mic"/></svg></span>
+        </button>
+        <p class="orb-state" data-statetext>Ready</p>
+        <div class="live" id="live" aria-live="polite">
+          <p class="live-heard" id="live-heard"></p>
+          <p class="live-reply" id="live-reply"></p>
+          <p class="live-meta" id="live-meta"></p>
+        </div>
+        <button class="btn" id="live-stop" type="button" hidden><svg class="ic"><use href="#i-stop"/></svg>Stop</button>
+        <form class="ask" id="ask-form" autocomplete="off">
+          <input id="ask-input" type="text" maxlength="500" placeholder="Type a request" enterkeyhint="send" aria-label="Type a request">
+          <button class="icon-btn solid" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
+        <div class="phone-talk" id="phone-talk"></div>
+        <div class="home-vol"><svg class="ic"><use href="#i-vol-lo"/></svg><span class="range-row"><input type="range" min="0" max="10" step="1" data-set="volume" aria-label="Volume"><b data-out="volume"></b></span><svg class="ic"><use href="#i-vol-hi"/></svg></div>
+      </div>
+      <div class="stack">
+        <div class="card np-card" data-np-box hidden>
+          <a class="np-link" href="#/music">
+            <span class="art sm" data-np="art"><svg class="ic"><use href="#i-music"/></svg></span>
+            <span class="np-text"><small class="eyebrow">Now playing</small><b data-np="title"></b><small data-np="sub"></small></span>
+          </a>
+          <button class="icon-btn" data-ctl="toggle" aria-label="Play or pause"><svg class="ic"><use href="#i-play" data-np="toggle"/></svg></button>
+          <button class="icon-btn" data-ctl="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+          <span class="mini-bar"><i data-np="bar"></i></span>
+        </div>
+        <section class="card">
+          <div class="card-head"><h2>Coming up</h2><a class="more-link" href="#/alarms">All</a></div>
+          <div id="home-next"></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Shortcuts</h2></div>
+          <div class="shortcuts" id="shortcuts">
+            <a href="#/lists"><span class="tile"><svg class="ic"><use href="#i-list"/></svg></span>Lists</a>
+            <a href="#/routines"><span class="tile"><svg class="ic"><use href="#i-bolt"/></svg></span>Routines</a>
+            <a href="#/announce"><span class="tile"><svg class="ic"><use href="#i-megaphone"/></svg></span>Announce</a>
+            <a href="#/memory"><span class="tile"><svg class="ic"><use href="#i-bulb"/></svg></span>Memory</a>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Recent activity</h2><a class="more-link" href="#/activity">All</a></div>
+          <ul class="rows" id="home-activity"></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="screen" data-screen="music" hidden>
+    <header class="head"><h1 class="title">Music</h1></header>
+    <form class="search glass" id="play-form" autocomplete="off">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="play-input" type="search" maxlength="200" placeholder="Play a song, artist or mood" enterkeyhint="go" aria-label="Play anything">
+      <button class="btn solid">Play</button>
+    </form>
+    <div class="music-grid">
+      <div class="card player" id="player">
+        <div class="art xl" data-np="art"><svg class="ic"><use href="#i-music"/></svg></div>
+        <div class="player-meta">
+          <span class="badge" id="np-live" hidden>LIVE</span>
+          <h2 class="np-title" data-np="title">Nothing playing</h2>
+          <p class="sub" data-np="sub">Search above, or say &ldquo;play something relaxing&rdquo;.</p>
+        </div>
+        <div class="seek" id="seek-wrap">
+          <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Seek">
+          <div class="times"><span id="np-pos">0:00</span><span id="np-dur">0:00</span></div>
+        </div>
+        <div class="transport">
+          <button class="icon-btn lg" data-ctl="previous" aria-label="Previous"><svg class="ic"><use href="#i-prev"/></svg></button>
+          <button class="play-btn" data-ctl="toggle" aria-label="Play or pause"><svg class="ic"><use href="#i-play" data-np="toggle"/></svg></button>
+          <button class="icon-btn lg" data-ctl="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+        </div>
+        <div class="vol">
+          <svg class="ic"><use href="#i-vol-lo"/></svg>
+          <input type="range" id="vol" min="0" max="10" step="1" value="5" aria-label="Volume">
+          <svg class="ic"><use href="#i-vol-hi"/></svg>
+          <b class="vol-val" id="vol-val">5</b>
+        </div>
+      </div>
+      <div class="stack">
+        <section class="card" id="queue-card">
+          <div class="card-head"><h2>Up next</h2><span class="sub" id="queue-count"></span></div>
+          <ol class="rows queue" id="queue"></ol>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Try</h2></div>
+          <div class="chips" id="music-ideas"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALARMS -->
+  <section class="screen" data-screen="alarms" hidden>
+    <header class="head"><h1 class="title">Alarms &amp; timers</h1></header>
+    <div class="two-col">
+      <div class="card add-card">
+        <div class="seg" role="tablist" id="add-seg">
+          <button type="button" role="tab" data-kind="timer" aria-selected="true">Timer</button>
+          <button type="button" role="tab" data-kind="alarm" aria-selected="false">Alarm</button>
+          <button type="button" role="tab" data-kind="reminder" aria-selected="false">Reminder</button>
+        </div>
+        <form data-pane="timer" id="add-timer" autocomplete="off">
+          <div class="chips" id="timer-presets"></div>
+          <div class="fields">
+            <label class="field"><span>Minutes</span><input id="t-min" type="number" min="1" max="1440" inputmode="numeric" placeholder="25"></label>
+            <label class="field grow"><span>Label</span><input id="t-label" type="text" maxlength="40" placeholder="Optional"></label>
+          </div>
+          <button class="btn solid wide">Start timer</button>
+        </form>
+        <form data-pane="alarm" id="add-alarm" autocomplete="off" hidden>
+          <div class="fields">
+            <label class="field"><span>Time</span><input id="a-time" type="time" value="07:00" required></label>
+            <label class="field grow"><span>Repeat</span>
+              <select id="a-repeat"><option value="">Once</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option></select>
+            </label>
+          </div>
+          <label class="field"><span>Label</span><input id="a-label" type="text" maxlength="40" placeholder="Optional"></label>
+          <button class="btn solid wide">Set alarm</button>
+        </form>
+        <form data-pane="reminder" id="add-reminder" autocomplete="off" hidden>
+          <label class="field"><span>Remind me to</span><input id="r-text" type="text" maxlength="120" placeholder="call mum" required></label>
+          <label class="field"><span>At</span><input id="r-time" type="time" required></label>
+          <button class="btn solid wide">Add reminder</button>
+        </form>
+      </div>
+      <div id="timer-groups" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- LISTS -->
+  <section class="screen" data-screen="lists" hidden>
+    <header class="head"><h1 class="title">Lists</h1><button class="btn sm" id="list-new" type="button"><svg class="ic"><use href="#i-plus"/></svg>New list</button></header>
+    <div class="chips scroller" id="list-chips" role="tablist"></div>
+    <div class="card list-card">
+      <form class="add-row" id="list-add" autocomplete="off">
+        <input id="list-item" type="text" maxlength="100" placeholder="Add an item" enterkeyhint="done" aria-label="Add an item">
+        <button class="icon-btn solid" aria-label="Add"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </form>
+      <ul class="rows checklist" id="list-items"></ul>
+      <div class="card-foot" id="list-foot"><span class="sub" id="list-count"></span><button class="btn text danger" id="list-clear" type="button">Clear list</button></div>
+    </div>
+  </section>
+
+  <!-- MORE -->
+  <section class="screen" data-screen="more" hidden>
+    <header class="head"><h1 class="title">More</h1></header>
+    <nav class="card menu">
+      <a href="#/activity"><span class="tile"><svg class="ic"><use href="#i-history"/></svg></span><span class="menu-text"><b>Activity</b><small>What you asked and how it answered</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="#/routines"><span class="tile"><svg class="ic"><use href="#i-bolt"/></svg></span><span class="menu-text"><b>Routines</b><small>Run your routines with one tap</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="#/memory"><span class="tile"><svg class="ic"><use href="#i-bulb"/></svg></span><span class="menu-text"><b>Memory</b><small>Things it remembers about you</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="#/announce"><span class="tile"><svg class="ic"><use href="#i-megaphone"/></svg></span><span class="menu-text"><b>Announce</b><small>Type a message for the speaker to say</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="#/settings"><span class="tile"><svg class="ic"><use href="#i-sliders"/></svg></span><span class="menu-text"><b>Settings</b><small>Volume, wake word, quiet hours, voice</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="#/device"><span class="tile"><svg class="ic"><use href="#i-speaker"/></svg></span><span class="menu-text"><b>Device</b><small>Live mic meter and system info</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+      <a href="/show"><span class="tile"><svg class="ic"><use href="#i-monitor"/></svg></span><span class="menu-text"><b>Show mode</b><small>Always-on screen for a tablet: clock, music, captions</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+    </nav>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section class="screen" data-screen="activity" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Activity</h1></header>
+    <div id="activity" class="stack"></div>
+  </section>
+
+  <!-- ROUTINES -->
+  <section class="screen" data-screen="routines" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Routines</h1></header>
+    <div id="routines" class="grid-cards"></div>
+    <p class="hint">Say a routine&rsquo;s phrase after the wake word, or tap Run. Add your own under [routines] in config.toml.</p>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="screen" data-screen="memory" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Memory</h1></header>
+    <div class="card">
+      <form class="add-row" id="mem-add" autocomplete="off">
+        <input id="mem-input" type="text" maxlength="200" placeholder="Remember that&hellip;" aria-label="Something to remember">
+        <button class="icon-btn solid" aria-label="Remember"><svg class="ic"><use href="#i-plus"/></svg></button>
+      </form>
+      <ul class="rows" id="memory"></ul>
+    </div>
+  </section>
+
+  <!-- ANNOUNCE -->
+  <section class="screen" data-screen="announce" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Announce</h1></header>
+    <form class="card announce" id="announce-form" autocomplete="off">
+      <label class="field"><span>The speaker will say</span><textarea id="announce-text" rows="3" maxlength="300" placeholder="Dinner is ready!" required></textarea></label>
+      <div class="chips" id="announce-ideas"></div>
+      <button class="btn solid wide"><svg class="ic"><use href="#i-megaphone"/></svg>Announce</button>
+    </form>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" data-screen="settings" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Settings</h1></header>
+    <div class="two-col">
+      <div class="stack">
+        <section class="card form">
+          <h2>Sound</h2>
+          <label class="setting"><span class="lbl">Volume</span><span class="range-row"><input type="range" min="0" max="10" step="1" data-set="volume"><b data-out="volume"></b></span></label>
+          <label class="setting switch-row"><span class="lbl">Quiet hours<small>Speech is capped at the quiet volume</small></span><input type="checkbox" role="switch" id="quiet-on"></label>
+          <div class="setting fields" id="quiet-times">
+            <label class="field"><span>From</span><input type="time" id="quiet-from"></label>
+            <label class="field"><span>To</span><input type="time" id="quiet-to"></label>
+          </div>
+          <label class="setting"><span class="lbl">Quiet volume</span><span class="range-row"><input type="range" min="0" max="10" step="1" data-set="quiet_volume"><b data-out="quiet_volume"></b></span></label>
+        </section>
+        <section class="card form">
+          <h2>Wake word</h2>
+          <label class="setting"><span class="lbl">Wake threshold<small>Lower if it misses you, higher if it wakes by itself</small></span><span class="range-row"><input type="range" min="0.1" max="0.95" step="0.05" data-set="wake_threshold" data-num="2"><b data-out="wake_threshold"></b></span></label>
+          <label class="setting"><span class="lbl">Threshold while music plays<small>Usually lower: music masks your voice, so its score peaks lower</small></span><span class="range-row"><input type="range" min="0.1" max="0.95" step="0.05" data-set="music_wake_threshold" data-num="2"><b data-out="music_wake_threshold"></b></span></label>
+          <a class="more-link" href="#/device">Tune it with the live meter</a>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="card form">
+          <h2>Conversation</h2>
+          <label class="setting switch-row"><span class="lbl">Follow-up mode<small>Keeps listening after a reply that asks a question</small></span><input type="checkbox" role="switch" data-set="follow_up"></label>
+          <label class="setting switch-row"><span class="lbl">Interrupt with the wake word<small>Barge in while it is talking</small></span><input type="checkbox" role="switch" data-set="barge_in"></label>
+          <div class="setting"><span class="lbl">Answer depth<small>Quick answers are faster</small></span>
+            <div class="seg" id="effort-seg">
+              <button type="button" data-effort="low">Quick</button><button type="button" data-effort="medium">Balanced</button><button type="button" data-effort="high">Thorough</button>
+            </div>
+          </div>
+          <label class="setting"><span class="lbl">Voice</span><select data-set="voice" id="voice-select"></select></label>
+        </section>
+        <section class="card form">
+          <h2>This screen</h2>
+          <label class="setting switch-row"><span class="lbl">Reduce effects<small>Solid panels instead of frosted glass. Smoother on older phones and tablets</small></span><input type="checkbox" role="switch" id="lite-toggle"></label>
+          <a class="setting switch-row" href="/show"><span class="lbl">Show mode<small>Full-screen clock, music and captions for a tablet</small></span><svg class="ic chev"><use href="#i-chev"/></svg></a>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVICE -->
+  <section class="screen" data-screen="device" hidden>
+    <header class="head"><a class="back" href="#/more" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></a><h1 class="title">Device</h1></header>
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head"><h2>Live microphone</h2><span class="sub" id="meter-status">waiting&hellip;</span></div>
+        <div class="meter">
+          <div class="meter-label"><span>Mic level</span><b id="rms-val">0</b></div>
+          <div class="meter-track"><i id="rms-bar"></i></div>
+        </div>
+        <div class="meter">
+          <div class="meter-label"><span>Wake word score</span><b id="wake-val">0.00</b></div>
+          <div class="meter-track"><i id="wake-bar"></i><span class="mark" id="wake-thr"></span><span class="peak" id="wake-peak"></span></div>
+        </div>
+        <canvas id="wake-chart" class="chart" width="600" height="140" aria-label="Wake word score, last 15 seconds"></canvas>
+        <p class="hint" id="meter-hint">Wake score over the last 15 seconds; the dashed line is the current threshold. Say the wake word a few times, with and without music: the peaks should clear the line, and background noise shouldn&rsquo;t.</p>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>System</h2></div>
+        <dl class="kv" id="sysinfo"></dl>
+      </section>
+    </div>
+  </section>
+</main>
+
+<div class="mini bottom-mini glass" data-np-box hidden>
+  <a class="mini-link" href="#/music">
+    <span class="art xs" data-np="art"><svg class="ic"><use href="#i-music"/></svg></span>
+    <span class="mini-text"><b data-np="title"></b><small data-np="sub"></small></span>
+  </a>
+  <button class="icon-btn" data-ctl="toggle" aria-label="Play or pause"><svg class="ic"><use href="#i-play" data-np="toggle"/></svg></button>
+  <button class="icon-btn" data-ctl="next" aria-label="Next"><svg class="ic"><use href="#i-next"/></svg></button>
+  <span class="mini-bar"><i data-np="bar"></i></span>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="Talk: tap to make the speaker listen">
+  <svg class="ic"><use href="#i-mic"/></svg>
+</button>
+
+<nav class="tabs glass" aria-label="Main">
+  <a href="#/home" data-tab="home"><span class="tab-ic"><svg class="ic"><use href="#i-home"/></svg></span>Home</a>
+  <a href="#/music" data-tab="music"><span class="tab-ic"><svg class="ic"><use href="#i-music"/></svg></span>Music</a>
+  <a href="#/alarms" data-tab="alarms"><span class="tab-ic"><svg class="ic"><use href="#i-alarm"/></svg></span>Alarms</a>
+  <a href="#/lists" data-tab="lists"><span class="tab-ic"><svg class="ic"><use href="#i-list"/></svg></span>Lists</a>
+  <a href="#/more" data-tab="more"><span class="tab-ic"><svg class="ic"><use href="#i-menu"/></svg></span>More</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="overlay" id="rec" hidden>
+  <div class="rec-card glass popover">
+    <span class="rec-pulse"><svg class="ic"><use href="#i-mic"/></svg></span>
+    <p class="rec-title" id="rec-title">Listening on this phone</p>
+    <p class="sub" id="rec-sub">Release to send</p>
+  </div>
+</div>
+
+<div class="overlay" id="pin" hidden>
+  <form class="card pin-card popover" id="pin-form" autocomplete="off">
+    <span class="tile"><svg class="ic"><use href="#i-lock"/></svg></span>
+    <h2>Enter PIN</h2>
+    <p class="sub" id="pin-msg">This speaker is protected with a PIN. You only need to enter it once on this device.</p>
+    <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" aria-label="PIN" required>
+    <button class="btn solid wide">Unlock</button>
+  </form>
+</div>
+</body>
+</html>

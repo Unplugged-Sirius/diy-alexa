@@ -1,0 +1,13 @@
+[Unit]
+Description=STG voice assistant - first-boot install (log: /boot/firmware/stg-setup-log.txt)
+Wants=network-online.target
+After=network-online.target cloud-final.service
+ConditionPathExists=/boot/firmware/stg-setup/install.sh
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /boot/firmware/stg-setup/install.sh
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

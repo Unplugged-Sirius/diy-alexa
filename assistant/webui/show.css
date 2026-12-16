@@ -1,0 +1,159 @@
+/* Show mode: an always-on, glanceable screen for an old tablet (think Echo Show). Landscape first, sized in vh/vw.
+   Old-browser safe like base.css: no `inset`, no flex `gap`, no aspect-ratio, no min()/clamp(). */
+html, body.show { height: 100%; }
+body.show { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.show .edge-glow { --feather: 6vh; }
+
+.stage { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
+  padding: 5vh 6vw 8vh; transition: transform 4s ease-in-out; }
+
+/* ---------- clock, date, weather, next timer ---------- */
+.clock-block { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.playing .clock-block { align-items: flex-start; text-align: left; padding-right: 5vw; }
+.clock { font-size: 27vh; font-weight: 700; letter-spacing: -.045em; line-height: .92; white-space: nowrap; text-shadow: 0 .6vh 4vh rgba(0, 0, 0, .16); }
+.playing .clock { font-size: 18vh; }
+.ampm { font-size: .24em; font-weight: 600; letter-spacing: 0; margin-left: .3em; color: var(--text-2); }
+.date { font-size: 4.2vh; font-weight: 650; margin-top: 2vh; letter-spacing: -.01em; }
+.wx { display: flex; align-items: center; margin-top: 1.4vh; font-size: 3.3vh; color: var(--text-2); }
+.wx .ic { width: 4.4vh; height: 4.4vh; margin-right: 1.1vh; color: var(--accent-2); }
+.wx b { color: var(--text); font-weight: 650; margin-right: 1.2vh; }
+.wx-range { margin-left: 1.4vh; color: var(--text-3); }
+.next { display: inline-flex; align-items: center; margin-top: 3.6vh; padding: 1.5vh 3vh 1.5vh 2.4vh; border-radius: 999px; font-size: 2.9vh; max-width: 100%; }
+.next .ic { width: 3.8vh; height: 3.8vh; margin-right: 1.4vh; color: var(--accent-2); }
+.next b { font-size: 3.8vh; font-weight: 750; margin-right: 1.4vh; letter-spacing: -.01em; white-space: nowrap; flex: none; }
+.next span { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.next.soon b { color: var(--accent-ink); }
+
+/* ---------- now playing ---------- */
+.np { flex: 0 0 auto; width: 42vw; display: flex; flex-direction: column; align-items: center; }
+.np-art { position: relative; width: 44vh; height: 44vh; border-radius: 3vh; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, rgba(255, 55, 95, .6), rgba(191, 90, 242, .5)); box-shadow: 0 3vh 8vh rgba(0, 0, 0, .38); }
+.np-art img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.np-art .ic { width: 12vh; height: 12vh; color: rgba(255, 255, 255, .88); stroke-width: 1.4; }
+.np-meta { width: 100%; text-align: center; margin-top: 2.6vh; }
+.np-meta h2 { font-size: 4.3vh; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-meta p { font-size: 3.2vh; color: var(--text-2); margin-top: .6vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-progress { width: 100%; max-width: 60vh; margin-top: 2.4vh; }
+.np-bar { position: relative; height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.np-bar i { position: absolute; top: 0; left: 0; bottom: 0; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s linear; }
+.np-times { display: flex; justify-content: space-between; font-size: 2.3vh; color: var(--text-2); margin-top: .9vh; }
+.np-controls { display: flex; align-items: center; justify-content: center; margin-top: 1vh; }
+.ctl { width: 10vh; height: 10vh; margin: 0 2.6vh; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); }
+.ctl .ic { width: 5.6vh; height: 5.6vh; }
+.ctl.play { width: 12.5vh; height: 12.5vh; background: var(--accent); color: #fff; box-shadow: 0 1.6vh 4.4vh rgba(255, 55, 95, .45); }
+.ctl.play .ic { width: 6.4vh; height: 6.4vh; }
+.ctl:active { transform: scale(.93); }
+.np-controls, .np-progress { transition: opacity .3s; }
+.captioning .np-controls, .captioning .np-progress { opacity: 0; pointer-events: none; } /* the caption sits there */
+
+/* ---------- live captions ---------- */
+.captions { position: fixed; z-index: 20; left: 14vw; right: 14vw; bottom: 4vh; padding: 2.2vh 4vh; border-radius: 3.6vh; text-align: center;
+  animation: rise .35s ease-out; }
+.cap-heard { font-size: 2.8vh; color: var(--text-2); }
+.cap-heard:empty { display: none; }
+.cap-heard:not(:empty)::before { content: "\201C"; }
+.cap-heard:not(:empty)::after { content: "\201D"; }
+.cap-reply { font-size: 4.3vh; font-weight: 650; line-height: 1.28; margin-top: .5vh; letter-spacing: -.01em;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cap-reply.pending { color: var(--text-2); font-weight: 550; }
+@keyframes rise { from { opacity: 0; transform: translateY(2vh); } to { opacity: 1; transform: none; } }
+
+/* ---------- big mic (Siri-style) + options ---------- */
+.show-mic { position: fixed; z-index: 30; right: 3.6vw; bottom: 4vh; width: 14vh; height: 14vh; border-radius: 50%; transition: transform .12s linear; }
+.mic-glow, .mic-ring { position: absolute; border-radius: 50%; background: var(--siri); }
+.mic-glow { top: -2.4vh; left: -2.4vh; right: -2.4vh; bottom: -2.4vh; filter: blur(2.6vh); opacity: 0; transition: opacity .4s; }
+.mic-ring { top: 0; left: 0; right: 0; bottom: 0; opacity: .8; }
+.mic-core { position: absolute; top: .8vh; left: .8vh; right: .8vh; bottom: .8vh; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--core); color: var(--text); }
+.mic-core .ic { width: 6vh; height: 6vh; stroke-width: 1.8; }
+.show-mic:active { transform: scale(.95); }
+[data-state=listening] .mic-ring, [data-state=thinking] .mic-ring, [data-state=speaking] .mic-ring { opacity: 1; animation: spin 2.4s linear infinite; }
+[data-state=listening] .mic-glow, [data-state=thinking] .mic-glow, [data-state=speaking] .mic-glow { opacity: .9; animation: spin 2.4s linear infinite; }
+[data-state=thinking] .mic-ring, [data-state=thinking] .mic-glow { animation-duration: 1.1s; }
+.lite .mic-glow { display: none; }
+
+.menu-btn { position: fixed; z-index: 31; top: 3vh; right: 3vw; width: 7vh; height: 7vh; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+.menu-btn .ic { width: 3.6vh; height: 3.6vh; }
+.menu { position: fixed; z-index: 32; top: 11.5vh; right: 3vw; width: 52vh; padding: 0 2.6vh; border-radius: 3vh; animation: rise .2s ease-out; }
+.menu-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 2.2vh 0; border-bottom: 1px solid var(--sep); text-align: left; font-size: 2.7vh; font-weight: 600; color: var(--text); }
+.menu-row:last-child { border-bottom: 0; }
+.menu-row > span { display: flex; flex-direction: column; padding-right: 2vh; }
+.menu-row small { font-size: 2vh; font-weight: 400; color: var(--text-2); margin-top: .3vh; }
+
+/* ---------- alarm ringing ---------- */
+.ring-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fff; background-color: rgba(34, 9, 7, .9);
+  background-image: radial-gradient(circle at 50% 36%, rgba(255, 159, 10, .45), rgba(255, 159, 10, 0) 62%); }
+.ring-icon { width: 19vh; height: 19vh; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, #ff9f0a, #ff453a); box-shadow: 0 0 9vh rgba(255, 159, 10, .6); animation: shake 1.2s ease-in-out infinite; }
+.ring-icon .ic { width: 10vh; height: 10vh; stroke-width: 1.8; }
+.ring-label { font-size: 9vh; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-top: 4vh; max-width: 90vw; }
+.ring-time { font-size: 4.4vh; color: rgba(255, 255, 255, .78); margin-top: 1.2vh; }
+.ring-actions { display: flex; margin-top: 6vh; }
+.big-btn { width: 32vw; height: 17vh; margin: 0 1.6vw; border-radius: 9vh; font-size: 5.6vh; font-weight: 750; color: #fff; }
+.big-btn.glass { color: #fff; background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); }
+.big-btn.stop { background: linear-gradient(140deg, #ff9f0a, #ff453a); box-shadow: 0 2vh 6vh rgba(255, 69, 58, .45); }
+.big-btn:active { transform: scale(.97); }
+@keyframes shake { 0%, 55%, 100% { transform: rotate(0); } 10% { transform: rotate(-13deg); } 20% { transform: rotate(12deg); }
+  30% { transform: rotate(-10deg); } 40% { transform: rotate(8deg); } }
+
+/* ---------- night: dim minimal clock that slowly drifts (no burn-in) ---------- */
+.night { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; background: #000; }
+.night-pos { position: absolute; top: 0; left: 0; transition: transform 8s ease-in-out; }
+.night-clock { font-size: 22vh; font-weight: 300; letter-spacing: -.03em; line-height: 1; color: rgba(255, 128, 104, .46); white-space: nowrap; }
+.night-sub { font-size: 3vh; color: rgba(255, 128, 104, .34); margin-top: 1.2vh; white-space: nowrap; }
+.is-night .stage, .is-night .backdrop, .is-night .show-mic, .is-night .menu-btn, .is-night .captions, .is-night .menu, .is-night .tip { visibility: hidden; }
+.is-night .aurora i, .is-night .edge-glow i { animation-play-state: paused; }
+
+/* ---------- misc ---------- */
+.tip { position: fixed; z-index: 40; left: 3vw; bottom: 4vh; width: 46vw; padding: 2.4vh 3vh; border-radius: 3vh; font-size: 2.3vh; }
+.tip b { display: block; font-size: 2.7vh; margin-bottom: .8vh; }
+.tip p { color: var(--text-2); margin-bottom: 1.6vh; }
+.offline { position: fixed; z-index: 45; top: 3vh; left: 50%; width: 40vw; margin-left: -20vw; text-align: center; padding: 1.2vh 2vh; border-radius: 999px; font-size: 2.4vh; color: var(--text-2); }
+.toasts { bottom: 22vh; }
+.toast { font-size: 2.6vh; }
+
+/* ---------- portrait (phone check, or a tablet stood upright) ---------- */
+@media (orientation: portrait) {
+  .stage { flex-direction: column; padding: 7vh 6vw 14vh; }
+  .clock { font-size: 25vw; }
+  .playing .clock { font-size: 15vw; }
+  .playing .clock-block { align-items: center; text-align: center; padding-right: 0; margin-bottom: 4vh; flex: 0 0 auto; }
+  .date { font-size: 4.6vw; }
+  .wx, .next { font-size: 3.8vw; }
+  .wx .ic, .next .ic { width: 5vw; height: 5vw; }
+  .next b { font-size: 4.6vw; }
+  .np { width: 86vw; }
+  .np-art { width: 56vw; height: 56vw; }
+  .np-meta h2 { font-size: 5.6vw; }
+  .np-meta p { font-size: 4.2vw; }
+  .np-times { font-size: 3.2vw; }
+  .ctl { width: 15vw; height: 15vw; margin: 0 3vw; }
+  .ctl .ic { width: 8vw; height: 8vw; }
+  .ctl.play { width: 18vw; height: 18vw; }
+  .ctl.play .ic { width: 8.4vw; height: 8.4vw; }
+  .captions { left: 4vw; right: 25vw; bottom: 3vh; padding: 2vh 5vw; }
+  .cap-heard { font-size: 3.8vw; }
+  .cap-reply { font-size: 5.4vw; }
+  .show-mic { width: 17vw; height: 17vw; right: 5vw; bottom: 3vh; }
+  .menu-btn { width: 11vw; height: 11vw; top: 2vh; right: 4vw; }
+  .menu-btn .ic { width: 5.6vw; height: 5.6vw; }
+  .menu { top: 8vh; }
+  .menu { width: 80vw; }
+  .menu-row { font-size: 4vw; }
+  .menu-row small { font-size: 3.2vw; }
+  .tip { width: 90vw; left: 5vw; font-size: 3.4vw; }
+  .big-btn { width: 40vw; height: 10vh; border-radius: 5vh; font-size: 6vw; }
+  .ring-icon { width: 28vw; height: 28vw; }
+  .ring-icon .ic { width: 15vw; height: 15vw; }
+  .ring-label { font-size: 10vw; }
+  .night-clock { font-size: 22vw; }
+}
+
+/* volume - / + (bottom-left; the mic is bottom-right) */
+.show-vol { position: fixed; z-index: 30; left: 3.6vw; bottom: 5vh; display: flex; align-items: center; gap: 1.6vh; padding: 1vh; border-radius: 999px; }
+.show-vol button { width: 9vh; height: 9vh; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text); background: rgba(255,255,255,.08); }
+.show-vol button:active { transform: scale(.94); }
+.show-vol .ic { width: 4.4vh; height: 4.4vh; }
+.show-vol b { min-width: 3ch; text-align: center; font-size: 4vh; font-weight: 600; }
+.is-night .show-vol { display: none; }

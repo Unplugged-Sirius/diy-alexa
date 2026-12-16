@@ -1,0 +1,12 @@
+[Unit]
+Description=STG - add Wi-Fi networks from wifi.txt on the SD card (log: /boot/firmware/wifi-log.txt)
+After=NetworkManager.service
+Wants=NetworkManager.service
+ConditionPathExists=/boot/firmware/wifi.txt
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /home/stg/diy-alexa/scripts/pi/stg-wifi.sh
+
+[Install]
+WantedBy=multi-user.target
