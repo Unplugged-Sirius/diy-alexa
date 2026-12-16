@@ -1,0 +1,5 @@
+# Keep Unix line endings everywhere: the Pi runs these scripts with bash, which breaks on Windows CRLF.
+* text=auto eol=lf
+*.onnx binary
+*.png binary
+*.wav binary
